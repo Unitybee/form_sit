@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>فرم ثبت‌نام دانشگاه فرهنگیان</title>
-    <!-- 引入 Vazirmatn 字体 -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Vazirmatn', Tahoma, sans-serif;
-        }
+        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, sans-serif; }
         body {
             background: #f0f4f8;
             min-height: 100vh;
@@ -41,7 +37,6 @@
             font-size: 18px;
             font-weight: 700;
             margin: 0 0 24px 0;
-            letter-spacing: -0.3px;
         }
         .step-title {
             color: #2c5282;
@@ -51,9 +46,7 @@
             padding-bottom: 8px;
             border-bottom: 2px solid #ebf2fa;
         }
-        .form-group {
-            margin-bottom: 16px;
-        }
+        .form-group { margin-bottom: 16px; }
         label {
             display: block;
             margin-bottom: 6px;
@@ -99,27 +92,12 @@
             cursor: pointer;
             transition: background 0.2s, transform 0.1s;
         }
-        button:active {
-            transform: scale(0.98);
-        }
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        .btn-next, .btn-submit {
-            background: #2b6cb0;
-            color: white;
-        }
-        .btn-next:hover, .btn-submit:hover {
-            background: #1e4e8c;
-        }
-        .btn-prev {
-            background: #edf2f7;
-            color: #4a5568;
-        }
-        .btn-prev:hover {
-            background: #e2e8f0;
-        }
+        button:active { transform: scale(0.98); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-next, .btn-submit { background: #2b6cb0; color: white; }
+        .btn-next:hover, .btn-submit:hover { background: #1e4e8c; }
+        .btn-prev { background: #edf2f7; color: #4a5568; }
+        .btn-prev:hover { background: #e2e8f0; }
         .message {
             margin-top: 18px;
             padding: 14px;
@@ -148,22 +126,16 @@
             color: #a0aec0;
             margin-bottom: 12px;
         }
-        .hidden {
-            display: none;
-        }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- 大学 Logo -->
     <img class="logo" src="https://upload.wikimedia.org/wikipedia/fa/1/1e/Farhangian_Uni.png" alt="آرم دانشگاه فرهنگیان">
-
     <h1>فرم ثبت‌نام دانشجویی</h1>
-
     <div class="step-indicator" id="stepIndicator">مرحله ۱ از ۳</div>
 
-    <!-- 步骤 1：姓名与父亲姓名 -->
     <div id="step1" class="step">
         <div class="step-title">مشخصات فردی</div>
         <div class="form-group">
@@ -176,7 +148,6 @@
         </div>
     </div>
 
-    <!-- 步骤 2：电话与学号 -->
     <div id="step2" class="step hidden">
         <div class="step-title">اطلاعات تحصیلی</div>
         <div class="form-group">
@@ -189,7 +160,6 @@
         </div>
     </div>
 
-    <!-- 步骤 3：手动输入专业 + 最终提交 -->
     <div id="step3" class="step hidden">
         <div class="step-title">رشته تحصیلی</div>
         <div class="form-group">
@@ -198,21 +168,17 @@
         </div>
     </div>
 
-    <!-- 按钮区域 -->
     <div class="btn-row" id="btnRow">
         <button type="button" class="btn-prev hidden" id="prevBtn">مرحله قبل</button>
         <button type="button" class="btn-next" id="nextBtn">مرحله بعد</button>
         <button type="button" class="btn-submit hidden" id="submitBtn">ثبت نهایی</button>
     </div>
 
-    <!-- 消息区域 -->
     <div id="message" class="message"></div>
 </div>
 
 <script>
-    // ============================================================
-    // 重要：把下面这行替换成你自己的 Google Apps Script URL
-    // ============================================================
+    // ⚠️ آدرس Google Apps Script خودت را اینجا بگذار
     const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
 
     let currentStep = 1;
@@ -226,23 +192,19 @@
     const submitBtn = document.getElementById('submitBtn');
     const message = document.getElementById('message');
     const stepIndicator = document.getElementById('stepIndicator');
-    const btnRow = document.getElementById('btnRow');
 
-    // 所有输入字段（用于提交和锁定）
     const allInputs = ['name', 'fatherName', 'phone', 'studentId', 'major'];
 
     function showStep(step) {
         step1.classList.add('hidden');
         step2.classList.add('hidden');
         step3.classList.add('hidden');
-
         if (step === 1) step1.classList.remove('hidden');
         if (step === 2) step2.classList.remove('hidden');
         if (step === 3) step3.classList.remove('hidden');
 
         stepIndicator.textContent = `مرحله ${step} از ${totalSteps}`;
 
-        // 按钮显示逻辑
         if (step === 1) {
             prevBtn.classList.add('hidden');
             nextBtn.classList.remove('hidden');
@@ -258,7 +220,6 @@
         }
     }
 
-    // 验证当前步骤的必填项
     function validateCurrentStep() {
         let inputs = [];
         if (currentStep === 1) inputs = ['name', 'fatherName'];
@@ -275,7 +236,6 @@
             }
         }
 
-        // 电话格式简单验证
         if (currentStep === 2) {
             const phone = document.getElementById('phone').value.trim();
             if (!/^[0-9]{10,11}$/.test(phone)) {
@@ -285,7 +245,6 @@
                 return false;
             }
         }
-
         return true;
     }
 
@@ -307,7 +266,6 @@
         }
     });
 
-    // 提交
     submitBtn.addEventListener('click', async () => {
         if (!validateCurrentStep()) return;
 
@@ -332,14 +290,11 @@
                 body: JSON.stringify(data)
             });
 
-            // 提交成功后：显示成功消息并锁定所有输入
             message.textContent = '✅ ثبت‌نام با موفقیت به پایان رسید. اطلاعات شما ذخیره شد.';
             message.className = 'message success';
 
-            // 锁定所有输入框和按钮
             allInputs.forEach(id => {
-                const el = document.getElementById(id);
-                el.disabled = true;
+                document.getElementById(id).disabled = true;
             });
             prevBtn.disabled = true;
             nextBtn.disabled = true;
@@ -347,14 +302,13 @@
             submitBtn.textContent = 'ثبت شد';
 
         } catch (err) {
-            message.textContent = '❌ ارسال نشد. لطفاً دوباره ثبت‌نام کنید (اتصال اینترنت را بررسی کنید).';
+            message.textContent = '❌ ارسال نشد. لطفاً دوباره ثبت‌نام کنید.';
             message.className = 'message error';
             submitBtn.disabled = false;
             submitBtn.textContent = 'ثبت نهایی';
         }
     });
 
-    // 初始化
     showStep(1);
 </script>
 
