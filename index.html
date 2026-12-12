@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فرم ثبت‌نام دانشجویی</title>
+    <title>فرم ثبت‌نام دانشگاه فرهنگیان</title>
+    <!-- 引入 Vazirmatn 字体 -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
-        * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f0f4f8;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -16,141 +21,342 @@
             padding: 20px;
         }
         .container {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            background: #ffffff;
+            padding: 30px 28px 28px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
+            border: 1px solid #e8edf2;
+        }
+        .logo {
+            display: block;
+            margin: 0 auto 16px;
+            width: 90px;
+            height: auto;
         }
         h1 {
             text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 22px;
+            color: #1e3a5f;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 24px 0;
+            letter-spacing: -0.3px;
+        }
+        .step-title {
+            color: #2c5282;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ebf2fa;
         }
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         label {
             display: block;
             margin-bottom: 6px;
-            color: #555;
-            font-size: 14px;
-            font-weight: bold;
+            color: #4a5568;
+            font-size: 13px;
+            font-weight: 500;
         }
-        input, select {
+        input {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
+            padding: 11px 14px;
+            border: 1.5px solid #dce4ed;
+            border-radius: 10px;
             font-size: 14px;
-            transition: border 0.3s;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fafcfe;
+            color: #1a202c;
         }
-        input:focus, select:focus {
+        input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+            background: #fff;
+        }
+        input:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
         }
         button {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: transform 0.2s;
-        }
-        button:hover { transform: translateY(-2px); }
-        button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .message {
-            margin-top: 15px;
+            flex: 1;
             padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-            display: none;
+            border: none;
+            border-radius: 10px;
             font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
         }
-        .success { background: #d4edda; color: #155724; display: block; }
-        .error { background: #f8d7da; color: #721c24; display: block; }
+        button:active {
+            transform: scale(0.98);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .btn-next, .btn-submit {
+            background: #2b6cb0;
+            color: white;
+        }
+        .btn-next:hover, .btn-submit:hover {
+            background: #1e4e8c;
+        }
+        .btn-prev {
+            background: #edf2f7;
+            color: #4a5568;
+        }
+        .btn-prev:hover {
+            background: #e2e8f0;
+        }
+        .message {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            display: none;
+            line-height: 1.7;
+        }
+        .success {
+            background: #e6ffed;
+            color: #1e6b3a;
+            border: 1px solid #b8e6c8;
+            display: block;
+        }
+        .error {
+            background: #fff0f0;
+            color: #9b2c2c;
+            border: 1px solid #f5c6c6;
+            display: block;
+        }
+        .step-indicator {
+            text-align: center;
+            font-size: 12px;
+            color: #a0aec0;
+            margin-bottom: 12px;
+        }
+        .hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>📝 فرم ثبت‌نام دانشجویی</h1>
-        <form id="myForm">
-            <div class="form-group">
-                <label>نام و نام خانوادگی *</label>
-                <input type="text" name="name" required>
-            </div>
-            <div class="form-group">
-                <label>نام پدر *</label>
-                <input type="text" name="fatherName" required>
-            </div>
-            <div class="form-group">
-                <label>شماره تماس *</label>
-                <input type="tel" name="phone" required pattern="[0-9]{10,11}">
-            </div>
-            <div class="form-group">
-                <label>شماره دانشجویی *</label>
-                <input type="text" name="studentId" required>
-            </div>
-            <div class="form-group">
-                <label>رشته *</label>
-                <select name="major" required>
-                    <option value="">-- انتخاب کنید --</option>
-                    <option value="کامپیوتر">کامپیوتر</option>
-                    <option value="برق">برق</option>
-                    <option value="مکانیک">مکانیک</option>
-                    <option value="عمران">عمران</option>
-                    <option value="حسابداری">حسابداری</option>
-                    <option value="مدیریت">مدیریت</option>
-                </select>
-            </div>
-            <button type="submit" id="submitBtn">ثبت اطلاعات</button>
-            <div id="message" class="message"></div>
-        </form>
+
+<div class="container">
+    <!-- 大学 Logo -->
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/fa/1/1e/Farhangian_Uni.png" alt="آرم دانشگاه فرهنگیان">
+
+    <h1>فرم ثبت‌نام دانشجویی</h1>
+
+    <div class="step-indicator" id="stepIndicator">مرحله ۱ از ۳</div>
+
+    <!-- 步骤 1：姓名与父亲姓名 -->
+    <div id="step1" class="step">
+        <div class="step-title">مشخصات فردی</div>
+        <div class="form-group">
+            <label>نام و نام خانوادگی *</label>
+            <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+            <label>نام پدر *</label>
+            <input type="text" id="fatherName" required>
+        </div>
     </div>
 
-    <script>
-        // ⚠️ این URL رو بعد از ساخت Apps Script جایگزین کن
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbytog6NIWXsNfKtXeNx7vU11XUX6WZmsb41lAOA83squiTHhVZearPvpZaQHsjx-kCdEg/exec";
+    <!-- 步骤 2：电话与学号 -->
+    <div id="step2" class="step hidden">
+        <div class="step-title">اطلاعات تحصیلی</div>
+        <div class="form-group">
+            <label>شماره تماس *</label>
+            <input type="tel" id="phone" required pattern="[0-9]{10,11}" placeholder="مثال: 09123456789">
+        </div>
+        <div class="form-group">
+            <label>شماره دانشجویی *</label>
+            <input type="text" id="studentId" required>
+        </div>
+    </div>
 
-        document.getElementById('myForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            const msg = document.getElementById('message');
-            
-            btn.disabled = true;
-            btn.textContent = 'در حال ارسال...';
-            msg.className = 'message';
-            msg.style.display = 'none';
+    <!-- 步骤 3：手动输入专业 + 最终提交 -->
+    <div id="step3" class="step hidden">
+        <div class="step-title">رشته تحصیلی</div>
+        <div class="form-group">
+            <label>رشته (به صورت دستی وارد کنید) *</label>
+            <input type="text" id="major" required placeholder="مثال: آموزش ابتدایی">
+        </div>
+    </div>
 
-            const formData = new FormData(e.target);
-            const data = Object.fromEntries(formData.entries());
+    <!-- 按钮区域 -->
+    <div class="btn-row" id="btnRow">
+        <button type="button" class="btn-prev hidden" id="prevBtn">مرحله قبل</button>
+        <button type="button" class="btn-next" id="nextBtn">مرحله بعد</button>
+        <button type="button" class="btn-submit hidden" id="submitBtn">ثبت نهایی</button>
+    </div>
 
-            try {
-                const response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
+    <!-- 消息区域 -->
+    <div id="message" class="message"></div>
+</div>
 
-                msg.textContent = '✅ اطلاعات با موفقیت ثبت شد!';
-                msg.className = 'message success';
-                e.target.reset();
-            } catch (err) {
-                msg.textContent = '❌ خطا در ارسال. لطفاً دوباره تلاش کنید.';
-                msg.className = 'message error';
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'ثبت اطلاعات';
+<script>
+    // ============================================================
+    // 重要：把下面这行替换成你自己的 Google Apps Script URL
+    // ============================================================
+    const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const message = document.getElementById('message');
+    const stepIndicator = document.getElementById('stepIndicator');
+    const btnRow = document.getElementById('btnRow');
+
+    // 所有输入字段（用于提交和锁定）
+    const allInputs = ['name', 'fatherName', 'phone', 'studentId', 'major'];
+
+    function showStep(step) {
+        step1.classList.add('hidden');
+        step2.classList.add('hidden');
+        step3.classList.add('hidden');
+
+        if (step === 1) step1.classList.remove('hidden');
+        if (step === 2) step2.classList.remove('hidden');
+        if (step === 3) step3.classList.remove('hidden');
+
+        stepIndicator.textContent = `مرحله ${step} از ${totalSteps}`;
+
+        // 按钮显示逻辑
+        if (step === 1) {
+            prevBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+        } else if (step === totalSteps) {
+            prevBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+        } else {
+            prevBtn.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+        }
+    }
+
+    // 验证当前步骤的必填项
+    function validateCurrentStep() {
+        let inputs = [];
+        if (currentStep === 1) inputs = ['name', 'fatherName'];
+        if (currentStep === 2) inputs = ['phone', 'studentId'];
+        if (currentStep === 3) inputs = ['major'];
+
+        for (let id of inputs) {
+            const el = document.getElementById(id);
+            if (!el.value.trim()) {
+                el.focus();
+                el.style.borderColor = '#e53e3e';
+                setTimeout(() => { el.style.borderColor = ''; }, 1500);
+                return false;
             }
-        });
-    </script>
+        }
+
+        // 电话格式简单验证
+        if (currentStep === 2) {
+            const phone = document.getElementById('phone').value.trim();
+            if (!/^[0-9]{10,11}$/.test(phone)) {
+                document.getElementById('phone').focus();
+                document.getElementById('phone').style.borderColor = '#e53e3e';
+                setTimeout(() => { document.getElementById('phone').style.borderColor = ''; }, 1500);
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        if (validateCurrentStep()) {
+            currentStep++;
+            showStep(currentStep);
+            message.className = 'message';
+            message.style.display = 'none';
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+            message.className = 'message';
+            message.style.display = 'none';
+        }
+    });
+
+    // 提交
+    submitBtn.addEventListener('click', async () => {
+        if (!validateCurrentStep()) return;
+
+        const data = {
+            name: document.getElementById('name').value.trim(),
+            fatherName: document.getElementById('fatherName').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            studentId: document.getElementById('studentId').value.trim(),
+            major: document.getElementById('major').value.trim()
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'در حال ارسال...';
+        message.className = 'message';
+        message.style.display = 'none';
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            // 提交成功后：显示成功消息并锁定所有输入
+            message.textContent = '✅ ثبت‌نام با موفقیت به پایان رسید. اطلاعات شما ذخیره شد.';
+            message.className = 'message success';
+
+            // 锁定所有输入框和按钮
+            allInputs.forEach(id => {
+                const el = document.getElementById(id);
+                el.disabled = true;
+            });
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'ثبت شد';
+
+        } catch (err) {
+            message.textContent = '❌ ارسال نشد. لطفاً دوباره ثبت‌نام کنید (اتصال اینترنت را بررسی کنید).';
+            message.className = 'message error';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'ثبت نهایی';
+        }
+    });
+
+    // 初始化
+    showStep(1);
+</script>
+
 </body>
 </html>
